@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: expense-intelligence-system
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/financedb
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:your-email@gmail.com}
+    password: ${MAIL_PASSWORD:your-app-password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+  
+server:
+  port: 8080
+  error:
+    include-message: always
+
+jwt:
+  secret: ${JWT_SECRET:YourSuperSecretKeyForJWTTokenGenerationMinimum256BitsLongForHS256Algorithm}
+  expiration: 86400000 # 24 hours
+
+app:
+  scheduler:
+    bill-reminder-cron: "0 0 9 * * ?" # Every day at 9 AM
+    monthly-report-cron: "0 0 0 1 * ?" # First day of month at midnight
+
+logging:
+  level:
+    com.finance.expenseintelligence: DEBUG
+    org.hibernate.SQL: DEBUG
